@@ -12,6 +12,15 @@ test.describe("AlphaCut web E2E smoke & navigation", () => {
     await expect(page.locator("#ac-grid-bg-stage canvas")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "cream");
 
+    // Verify reusable glass header expands at top and collapses (minimizes, still visible) on scroll
+    const header = page.locator("header");
+    await expect(header).toHaveAttribute("data-collapsed", "false");
+    await page.evaluate(() => window.scrollTo(0, 320));
+    await expect(header).toHaveAttribute("data-collapsed", "true");
+    await expect(header).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveAttribute("data-collapsed", "false");
+
     // Watch Showreel modal interaction
     await page.getByLabel("Watch Showreel").click();
     await expect(page.getByText("Retention & Motion Showreel Preview")).toBeVisible();

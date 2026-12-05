@@ -10,7 +10,6 @@ import { Badge, Button, Card, ErrorState, Skeleton } from "@alphacut/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { apiRequest } from "@/lib/api";
 import { useCurrentUser } from "@/lib/auth";
 import { AdminAnalyticsTab, type AnalyticsEventItem } from "./AdminAnalyticsTab";
@@ -81,39 +80,31 @@ export function AdminErpView() {
 
   if (userLoading) {
     return (
-      <>
-        <SiteHeader />
-        <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
-          <Skeleton className="h-24 rounded-[18px]" />
-          <Skeleton className="h-80 rounded-[18px]" />
-        </main>
-      </>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
+        <Skeleton className="h-24 rounded-[18px]" />
+        <Skeleton className="h-80 rounded-[18px]" />
+      </div>
     );
   }
 
   if (!isAdmin) {
     return (
-      <>
-        <SiteHeader />
-        <main className="mx-auto max-w-xl px-4 py-16">
-          <ErrorState
-            title="Restricted to AlphaCut Co-Founders"
-            description="Only whitelisted super_admin accounts (Aymen & Amir) can access the internal ERP and Analytics Dashboard."
-            action={
-              <Link href={user ? "/portal" : "/login"}>
-                <Button size="sm">{user ? "Go to Client Portal" : "Sign In"}</Button>
-              </Link>
-            }
-          />
-        </main>
-      </>
+      <div className="mx-auto max-w-xl px-4 py-16">
+        <ErrorState
+          title="Restricted to AlphaCut Co-Founders"
+          description="Only whitelisted super_admin accounts (Aymen & Amir) can access the internal ERP and Analytics Dashboard."
+          action={
+            <Link href={user ? "/portal" : "/login"}>
+              <Button size="sm">{user ? "Go to Client Portal" : "Sign In"}</Button>
+            </Link>
+          }
+        />
+      </div>
     );
   }
 
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <Badge tone="accent">super_admin • {user.name}</Badge>
@@ -168,7 +159,6 @@ export function AdminErpView() {
             onRefresh={refreshAll}
           />
         )}
-      </main>
-    </>
+    </div>
   );
 }

@@ -30,7 +30,6 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ApiClientError, apiRequest } from "@/lib/api";
 import { AUTH_USER_QUERY_KEY, useCurrentUser } from "@/lib/auth";
 import { uploadImageToCloudinary } from "@/lib/cloudinary";
@@ -79,37 +78,31 @@ export function ClientPortalView() {
 
   if (userLoading) {
     return (
-      <>
-        <SiteHeader />
-        <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
-          <Skeleton className="h-28 rounded-[18px]" />
-          <Skeleton className="h-64 rounded-[18px]" />
-        </main>
-      </>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
+        <Skeleton className="h-28 rounded-[18px]" />
+        <Skeleton className="h-64 rounded-[18px]" />
+      </div>
     );
   }
 
   if (!user) {
     return (
-      <>
-        <SiteHeader />
-        <main className="mx-auto max-w-xl px-4 py-16">
-          <Card variant="bento" padding="lg" className="space-y-4 text-center">
-            <h1 className="font-doodle text-[28px]">Client Portal</h1>
-            <p className="text-[14px] text-[var(--ac-ink-muted)]">
-              Sign in to view your proposals, active video edits, delivery links, and profile.
-            </p>
-            <div className="flex justify-center gap-3 pt-2">
-              <Link href="/login">
-                <SketchButton variant="alpha-bronze">Sign In</SketchButton>
-              </Link>
-              <Link href="/register">
-                <SketchButton variant="alpha-cream">Register</SketchButton>
-              </Link>
-            </div>
-          </Card>
-        </main>
-      </>
+      <div className="mx-auto max-w-xl px-4 py-16">
+        <Card variant="bento" padding="lg" className="space-y-4 text-center">
+          <h1 className="font-doodle text-[28px]">Client Portal</h1>
+          <p className="text-[14px] text-[var(--ac-ink-muted)]">
+            Sign in to view your proposals, active video edits, delivery links, and profile.
+          </p>
+          <div className="flex justify-center gap-3 pt-2">
+            <Link href="/login">
+              <SketchButton variant="alpha-bronze">Sign In</SketchButton>
+            </Link>
+            <Link href="/register">
+              <SketchButton variant="alpha-cream">Register</SketchButton>
+            </Link>
+          </div>
+        </Card>
+      </div>
     );
   }
 
@@ -270,9 +263,7 @@ export function ClientPortalView() {
   const projects = projectsQuery.data ?? [];
 
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
         {/* Persistent Telegram Reminder Banner */}
         {!user.telegramLinked && (
           <Card variant="bento" className="flex flex-wrap items-center justify-between gap-4">
@@ -679,7 +670,6 @@ export function ClientPortalView() {
             </div>
           </form>
         </Modal>
-      </main>
-    </>
+    </div>
   );
 }

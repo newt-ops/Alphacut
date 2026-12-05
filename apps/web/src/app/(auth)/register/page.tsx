@@ -10,8 +10,8 @@ export const metadata: Metadata = buildMetadata({
 
 export default function RegisterRoute() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-4 py-12">
+    <div className="mx-auto flex min-h-[calc(100vh-220px)] max-w-md items-center px-4 py-10">
       <RegisterView />
-    </main>
+    </div>
   );
 }
