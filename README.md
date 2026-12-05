@@ -9,7 +9,7 @@ Monorepo for **AlphaCut**, a boutique video editing agency founded by Aymen and 
   - `src/features/*` contains all named feature views (`HomeView`, `PortfolioView`, `AboutView`, `PricingView`, `LegalDocumentView`, `LoginView`, `RegisterView`, `LinkTelegramView`, `ClientPortalView`, `AdminErpView`)
   - `src/components/*` contains global layout (`SiteHeader`, `SiteFooter`) and providers (`ThemeProvider`, `AppProviders`)
 - `apps/miniapp` — React + Vite + TypeScript Telegram Mini App (`@telegram-apps/sdk-react`) for fast, native-themed client actions inside Telegram.
-- `apps/api` — Node.js + Express + TypeScript backend API (deployed on Render), MongoDB Atlas data layer, Resend OTP emails, Cloudinary uploads, and Telegram Bot webhook.
+- `api/` — Node.js + Express + TypeScript backend API (deployed on Render), MongoDB Atlas data layer, Resend OTP emails, Cloudinary uploads, and Telegram Bot webhook.
 - `packages/types` — Shared TypeScript interfaces, domain enums, and Zod validation schemas.
 - `packages/ui` — Shared Centum-inspired UI primitives, CSS design tokens, and HugeIcons wrappers.
 - `packages/config` — Shared TypeScript and ESLint configuration presets.

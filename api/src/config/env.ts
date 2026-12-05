@@ -5,9 +5,10 @@ import dotenv from "dotenv";
 import { z } from "zod";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "../../../..");
+const repoRoot = path.resolve(__dirname, "../../..");
 
 for (const candidate of [
+  path.join(repoRoot, "api", ".env"),
   path.join(repoRoot, ".env"),
   path.join(repoRoot, "credentials.env"),
 ]) {
