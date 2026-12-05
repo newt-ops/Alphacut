@@ -1,0 +1,10 @@
+{
+  "extends": "@alphacut/config/tsconfig.react.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@alphacut/ui/tokens.css";
+@source "../../../packages/ui/src";
+
+body {
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

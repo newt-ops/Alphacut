@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+credentials.env
+
+# Internal Project Documentation (excluded per repository rules)
+docs/
+
+# Build & Framework Outputs
+dist/
+build/
+out/
+.next/
+.turbo/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Logs & Runtime
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Playwright & Test Artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
