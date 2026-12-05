@@ -25,6 +25,18 @@ beforeAll(() => {
 });
 
 describe("API security & validation boundaries", () => {
+  it("returns minimal operational JSON on GET / without exposing internal details", async () => {
+    const app = createApp();
+    const res = await request(app).get("/");
+    expect(res.status).toBe(200);
+    expect(res.headers["content-type"]).toContain("application/json");
+    expect(res.body).toEqual({
+      ok: true,
+      service: "AlphaCut API",
+      status: "operational",
+    });
+  });
+
   it("reports 503 on /api/health when MongoDB is disconnected", async () => {
     const app = createApp();
     const res = await request(app).get("/api/health");
