@@ -4,7 +4,7 @@ services:
     runtime: node
     region: frankfurt
     healthCheckPath: /api/health
-    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @alphacut/types build && pnpm --filter @alphacut/api build
+    buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @alphacut/types build && pnpm --filter @alphacut/api build
     startCommand: pnpm --filter @alphacut/api start
     envVars:
       - key: NODE_VERSION
