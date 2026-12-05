@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { AppIcon, Loading03Icon } from "../icons/index.js";
 import { cn } from "../utils/cn.js";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "sky" | "leaf";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -13,20 +13,22 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--color-accent-primary)] text-[var(--color-accent-primary-text)] border border-transparent hover:opacity-92",
+    "bg-[var(--ac-bronze-fill)] text-[#FAF0E4] border-2 border-[var(--ac-border)] [box-shadow:2px_2px_0px_var(--ac-border)] hover:-translate-y-[1px]",
   secondary:
-    "bg-[var(--color-accent-secondary)] text-[var(--color-accent-secondary-text)] border border-transparent hover:opacity-90",
+    "bg-[var(--ac-surface-muted)] text-[var(--ac-ink)] border-2 border-[var(--ac-border)] hover:bg-[var(--ac-accent)] hover:text-[var(--ac-accent-contrast)]",
   outline:
-    "bg-[var(--color-bg-card)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:bg-[var(--color-bg-subtle)]",
+    "bg-[var(--ac-surface)] text-[var(--ac-ink)] border-2 border-[var(--ac-border-subtle)] hover:border-[var(--ac-accent)]",
   ghost:
-    "bg-transparent text-[var(--color-text-primary)] border border-transparent hover:bg-[var(--color-bg-subtle)]",
+    "bg-transparent text-[var(--ac-ink)] border-2 border-transparent hover:bg-[var(--ac-surface-muted)]",
   danger:
-    "bg-[var(--color-danger)] text-white border border-transparent hover:opacity-90",
+    "bg-[var(--ac-danger)] text-white border-2 border-[var(--ac-border)] hover:opacity-92",
+  sky: "bg-[var(--ac-sky)] text-[var(--ac-sky-ink)] border-2 border-[var(--ac-border)] font-bold hover:opacity-95",
+  leaf: "bg-[var(--ac-leaf)] text-[var(--ac-leaf-ink)] border-2 border-[var(--ac-border)] font-bold hover:opacity-95",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-[13px] rounded-[12px]",
-  md: "h-11 px-5 text-[15px] rounded-[14px]",
+  sm: "h-9 px-3.5 text-[13px] rounded-full",
+  md: "h-11 px-5 text-[14px] rounded-[14px]",
   lg: "h-12 px-6 text-[15px] rounded-[16px]",
 };
 
@@ -37,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-semibold transition-transform duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-primary)] cursor-pointer select-none",
+          "inline-flex cursor-pointer select-none items-center justify-center gap-2 font-bold transition-all duration-150 active:translate-y-[1px] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-offset-2 focus-visible:outline-[var(--ac-accent)]",
           variantClasses[variant],
           sizeClasses[size],
           className,

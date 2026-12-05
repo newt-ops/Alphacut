@@ -11,15 +11,39 @@ export class ApiClientError extends Error {
   }
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${publicEnv.apiUrl}${path}`, {
+function readCookie(name: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.split("=").slice(1).join("=")) : undefined;
+}
+
+async function performFetch(path: string, init: RequestInit): Promise<Response> {
+  const method = (init.method ?? "GET").toUpperCase();
+  const isMutation = ["POST", "PATCH", "PUT", "DELETE"].includes(method);
+  const csrf = isMutation ? readCookie("ac_csrf") : undefined;
+
+  return fetch(`${publicEnv.apiUrl}${path}`, {
     ...init,
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
+      ...(csrf ? { "x-csrf-token": csrf } : {}),
       ...init.headers,
     },
   });
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  let response = await performFetch(path, init);
+
+  if (response.status === 401 && !path.startsWith("/api/auth/")) {
+    const refreshRes = await performFetch("/api/auth/refresh", { method: "POST" });
+    if (refreshRes.ok) {
+      response = await performFetch(path, init);
+    }
+  }
 
   const payload = (await response.json().catch(() => null)) as
     | { ok?: boolean; data?: T; error?: { code?: string; message?: string } }

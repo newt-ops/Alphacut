@@ -2,9 +2,18 @@
 @import "@alphacut/ui/tokens.css";
 @source "../../../packages/ui/src";
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: var(--color-bg-app);
-  color: var(--color-text-primary);
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--ac-canvas);
+  background-image:
+    linear-gradient(to right, var(--ac-board-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ac-board-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ac-ink);
+  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.3s var(--ac-ease), color 0.3s var(--ac-ease);
   -webkit-font-smoothing: antialiased;
 }

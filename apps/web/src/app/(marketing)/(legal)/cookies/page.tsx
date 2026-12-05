@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Card } from "@alphacut/ui";
+import { LegalDocumentView } from "@/features/legal/LegalDocumentView";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -8,16 +8,6 @@ export const metadata: Metadata = buildMetadata({
   path: "/cookies",
 });
 
-export default function CookiesPage() {
-  return (
-    <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-      <h1 className="text-[30px] font-extrabold tracking-[-0.02em]">Cookie Policy</h1>
-      <Card className="mt-6">
-        <p className="text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-          AlphaCut uses strictly necessary HttpOnly session and CSRF cookies for secure
-          authentication. No third-party advertising cookies are used.
-        </p>
-      </Card>
-    </section>
-  );
+export default function CookiesRoute() {
+  return <LegalDocumentView docKey="cookies" />;
 }

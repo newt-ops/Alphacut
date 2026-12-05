@@ -5,9 +5,9 @@ Monorepo for **AlphaCut**, a boutique video editing agency founded by Aymen and 
 ## Architecture & Workspaces
 
 - `apps/web` — Next.js (App Router) + TypeScript web application:
-  - Public Marketing Site (`/`, `/portfolio`, `/about`, `/pricing`, and legal pages `/privacy`, `/terms`, `/disclaimer`, `/cookies`)
-  - Client Portal (`/portal`)
-  - Internal Agency ERP & Analytics Dashboard (`/admin`)
+  - `src/app/**/page.tsx` contains thin route entrypoints (required by Next.js App Router)
+  - `src/features/*` contains all named feature views (`HomeView`, `PortfolioView`, `AboutView`, `PricingView`, `LegalDocumentView`, `LoginView`, `RegisterView`, `LinkTelegramView`, `ClientPortalView`, `AdminErpView`)
+  - `src/components/*` contains global layout (`SiteHeader`, `SiteFooter`) and providers (`ThemeProvider`, `AppProviders`)
 - `apps/miniapp` — React + Vite + TypeScript Telegram Mini App (`@telegram-apps/sdk-react`) for fast, native-themed client actions inside Telegram.
 - `apps/api` — Node.js + Express + TypeScript backend API (deployed on Render), MongoDB Atlas data layer, Resend OTP emails, Cloudinary uploads, and Telegram Bot webhook.
 - `packages/types` — Shared TypeScript interfaces, domain enums, and Zod validation schemas.
@@ -40,10 +40,12 @@ pnpm dev:web
 pnpm dev:miniapp
 pnpm dev:api
 
-# Verify types, linting, and production builds
+# Verify types, linting, tests, and production builds
 pnpm typecheck
 pnpm lint
+pnpm test
 pnpm build
+pnpm test:e2e
 ```
 
 ## License

@@ -1,42 +1,137 @@
-:root {
-  --color-accent-primary: #451d13;
-  --color-accent-primary-text: #ffffff;
-  --color-accent-secondary: #fbefe1;
-  --color-accent-secondary-text: #451d13;
-  --color-bg-app: #f5f5f7;
-  --color-bg-card: #ffffff;
-  --color-bg-subtle: #efeff2;
-  --color-text-primary: #181818;
-  --color-text-secondary: #868686;
-  --color-border: #e5e5ea;
-  --color-divider: rgba(24, 24, 24, 0.06);
-  --color-success: #16794f;
-  --color-success-bg: #eaf7f0;
-  --color-warning: #9a5b13;
-  --color-warning-bg: #fef6e7;
-  --color-danger: #b42318;
-  --color-danger-bg: #fef3f2;
+:root,
+[data-theme="cream"] {
+  --ac-board-bg: #efece6;
+  --ac-board-grid: rgba(62, 27, 17, 0.045);
+
+  --ac-artboard: #fffdf9;
+  --ac-canvas: #faf0e4;
+  --ac-surface: #fff9f2;
+  --ac-surface-muted: #f2e3d0;
+  --ac-code-bg: #1b100c;
+  --ac-code-fg: #faf0e4;
+
+  --ac-ink: #3e1b11;
+  --ac-ink-muted: #765242;
+  --ac-border: #3e1b11;
+  --ac-border-subtle: rgba(62, 27, 17, 0.16);
+  --ac-watermark: rgba(184, 115, 51, 0.14);
+
+  --ac-accent: #b87333;
+  --ac-bronze-fill: #c87d3b;
+  --ac-accent-contrast: #faf0e4;
+  --ac-sky: #25b0f7;
+  --ac-sky-ink: #16232e;
+  --ac-leaf: #68d618;
+  --ac-leaf-ink: #162b0b;
+  --ac-danger: #c6362b;
+  --ac-danger-bg: rgba(198, 54, 43, 0.12);
+  --ac-warning: #a15c07;
+  --ac-warning-bg: rgba(200, 125, 59, 0.18);
+
+  --ac-shadow-hard: 5px 5px 0px #3e1b11;
+  --ac-shadow-card: 6px 6px 0px #3e1b11;
+  --ac-shadow-capsule: 4px 4px 0px #3e1b11;
+  --ac-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-accent-primary: var(--ac-accent);
+  --color-accent-primary-text: var(--ac-accent-contrast);
+  --color-accent-secondary: var(--ac-surface-muted);
+  --color-accent-secondary-text: var(--ac-ink);
+  --color-bg-app: var(--ac-canvas);
+  --color-bg-card: var(--ac-surface);
+  --color-bg-subtle: var(--ac-surface-muted);
+  --color-text-primary: var(--ac-ink);
+  --color-text-secondary: var(--ac-ink-muted);
+  --color-border: var(--ac-border);
+  --color-divider: var(--ac-border-subtle);
+  --color-success: #2a7a08;
+  --color-success-bg: rgba(104, 214, 24, 0.18);
+  --color-warning: var(--ac-warning);
+  --color-warning-bg: var(--ac-warning-bg);
+  --color-danger: var(--ac-danger);
+  --color-danger-bg: var(--ac-danger-bg);
 }
 
-.dark,
 [data-theme="dark"] {
-  --color-accent-primary: #c58a76;
-  --color-accent-primary-text: #161412;
-  --color-accent-secondary: #754637;
-  --color-accent-secondary-text: #f5f3ec;
-  --color-bg-app: #161412;
-  --color-bg-card: #252321;
-  --color-bg-subtle: #2f2c29;
-  --color-text-primary: #f5f3ec;
-  --color-text-secondary: #8c8a89;
-  --color-border: #33302c;
-  --color-divider: rgba(245, 243, 236, 0.08);
-  --color-success: #4ade80;
-  --color-success-bg: rgba(74, 222, 128, 0.14);
-  --color-warning: #fbbf24;
-  --color-warning-bg: rgba(251, 191, 36, 0.14);
-  --color-danger: #f87171;
-  --color-danger-bg: rgba(248, 113, 113, 0.14);
+  --ac-board-bg: #0c0d10;
+  --ac-board-grid: rgba(250, 240, 228, 0.035);
+
+  --ac-artboard: #191b20;
+  --ac-canvas: #121316;
+  --ac-surface: #1e2026;
+  --ac-surface-muted: #22252c;
+  --ac-code-bg: #0d0e12;
+  --ac-code-fg: #faf0e4;
+
+  --ac-ink: #faf0e4;
+  --ac-ink-muted: #a1a6b3;
+  --ac-border: rgba(250, 240, 228, 0.24);
+  --ac-border-subtle: rgba(250, 240, 228, 0.11);
+  --ac-watermark: rgba(217, 138, 60, 0.16);
+
+  --ac-accent: #d98a3c;
+  --ac-bronze-fill: #c87d3b;
+  --ac-accent-contrast: #121316;
+  --ac-sky: #25b0f7;
+  --ac-sky-ink: #16232e;
+  --ac-leaf: #68d618;
+  --ac-leaf-ink: #162b0b;
+  --ac-danger: #f87171;
+  --ac-danger-bg: rgba(248, 113, 113, 0.15);
+  --ac-warning: #fbbf24;
+  --ac-warning-bg: rgba(251, 191, 36, 0.14);
+
+  --ac-shadow-hard: 5px 5px 0px #d98a3c;
+  --ac-shadow-card: 6px 6px 0px rgba(217, 138, 60, 0.42);
+  --ac-shadow-capsule: 4px 4px 0px rgba(217, 138, 60, 0.45);
+
+  --color-accent-primary: var(--ac-accent);
+  --color-accent-primary-text: var(--ac-accent-contrast);
+  --color-accent-secondary: var(--ac-surface-muted);
+  --color-accent-secondary-text: var(--ac-ink);
+  --color-bg-app: var(--ac-canvas);
+  --color-bg-card: var(--ac-surface);
+  --color-bg-subtle: var(--ac-surface-muted);
+  --color-text-primary: var(--ac-ink);
+  --color-text-secondary: var(--ac-ink-muted);
+  --color-border: var(--ac-border);
+  --color-divider: var(--ac-border-subtle);
+  --color-success: #68d618;
+  --color-success-bg: rgba(104, 214, 24, 0.16);
+  --color-warning: var(--ac-warning);
+  --color-warning-bg: var(--ac-warning-bg);
+  --color-danger: var(--ac-danger);
+  --color-danger-bg: var(--ac-danger-bg);
+}
+
+.font-doodle {
+  font-family: var(--font-doodle), "Rubik Doodle Shadow", cursive;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.025em;
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+.ac-two-tone-rule {
+  position: relative;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--ac-border-subtle);
+}
+
+.ac-two-tone-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 25%;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--ac-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

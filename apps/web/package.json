@@ -7,6 +7,7 @@
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start --port 3000",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src"
   },
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@alphacut/config": "workspace:*",
+    "@playwright/test": "^1.52.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",

@@ -13,6 +13,8 @@
     "dev:miniapp": "pnpm --filter @alphacut/miniapp dev",
     "dev:api": "pnpm --filter @alphacut/api dev",
     "build": "pnpm --filter @alphacut/types build && pnpm --filter @alphacut/ui build && pnpm --filter @alphacut/api build && pnpm --filter @alphacut/web build && pnpm --filter @alphacut/miniapp build",
+    "test": "pnpm --filter @alphacut/api test",
+    "test:e2e": "pnpm --filter @alphacut/web test:e2e",
     "typecheck": "pnpm -r --stream run typecheck",
     "lint": "pnpm -r --stream run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md}\"",
