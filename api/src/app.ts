@@ -4,6 +4,7 @@ import express, { type Express } from "express";
 import helmet from "helmet";
 import { getEnv } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
+import { requestContext } from "./middleware/requestContext.js";
 import { adminRouter } from "./routes/admin.js";
 import { authRouter } from "./routes/auth.js";
 import { healthRouter } from "./routes/health.js";
@@ -18,6 +19,7 @@ export function createApp(): Express {
   const app = express();
 
   app.set("trust proxy", 1);
+  app.use(requestContext);
   app.use(helmet());
   app.use(
     cors({
@@ -28,11 +30,25 @@ export function createApp(): Express {
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
 
-  app.get("/", (_req, res) => {
+  app.get("/", (req, res) => {
+    const apiBase = env.API_URL.replace(/\/$/, "");
     res.status(200).json({
       ok: true,
-      service: "AlphaCut API",
-      status: "operational",
+      status: "success",
+      data: {
+        service: "AlphaCut API",
+        version: "1.0.0",
+        description: "Backend API for AlphaCut Video Editing Agency.",
+      },
+      links: {
+        self: `${apiBase}/`,
+        health: `${apiBase}/api/health`,
+        website: env.WEB_URL.replace(/\/$/, ""),
+      },
+      meta: {
+        request_id: req.requestId ?? "req_unknown",
+        timestamp: new Date().toISOString(),
+      },
     });
   });
 

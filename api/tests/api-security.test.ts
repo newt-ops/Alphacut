@@ -25,16 +25,40 @@ beforeAll(() => {
 });
 
 describe("API security & validation boundaries", () => {
-  it("returns minimal operational JSON on GET / without exposing internal details", async () => {
+  it("returns structured discovery JSON on GET / with request_id and zero internal leaks", async () => {
     const app = createApp();
     const res = await request(app).get("/");
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toContain("application/json");
-    expect(res.body).toEqual({
+    expect(res.headers["x-request-id"]).toMatch(/^req_[a-f0-9]{16}$/);
+    expect(res.body).toMatchObject({
       ok: true,
-      service: "AlphaCut API",
-      status: "operational",
+      status: "success",
+      data: {
+        service: "AlphaCut API",
+        version: "1.0.0",
+      },
+      links: {
+        self: expect.any(String),
+        health: expect.stringContaining("/api/health"),
+        website: expect.any(String),
+      },
+      meta: {
+        request_id: res.headers["x-request-id"],
+        timestamp: expect.any(String),
+      },
     });
+    expect(res.body.data.environment).toBeUndefined();
+  });
+
+  it("includes standard error envelope and request_id on 404 responses", async () => {
+    const app = createApp();
+    const res = await request(app).get("/nonexistent-route");
+    expect(res.status).toBe(404);
+    expect(res.body.ok).toBe(false);
+    expect(res.body.status).toBe("error");
+    expect(res.body.error.code).toBe("NOT_FOUND");
+    expect(res.body.meta.request_id).toMatch(/^req_[a-f0-9]{16}$/);
   });
 
   it("reports 503 on /api/health when MongoDB is disconnected", async () => {
