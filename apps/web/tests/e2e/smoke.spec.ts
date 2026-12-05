@@ -8,8 +8,14 @@ test.describe("AlphaCut web E2E smoke & navigation", () => {
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Editing Built for Speed/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /HOOK\.\s*RETAIN\.\s*SCALE\./i })).toBeVisible();
+    await expect(page.locator("#ac-grid-bg-stage canvas")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "cream");
+
+    // Watch Showreel modal interaction
+    await page.getByLabel("Watch Showreel").click();
+    await expect(page.getByText("Retention & Motion Showreel Preview")).toBeVisible();
+    await page.getByLabel("Close modal").click();
 
     // Toggle theme to Dark Editing Suite and verify persistence across reload
     await page.getByLabel("Toggle Studio Cream and Dark Editing Suite theme").click();

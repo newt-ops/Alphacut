@@ -66,7 +66,7 @@
 
   --ac-ink: #faf0e4;
   --ac-ink-muted: #a1a6b3;
-  --ac-border: rgba(250, 240, 228, 0.24);
+  --ac-border: rgba(250, 240, 228, 0.22);
   --ac-border-subtle: rgba(250, 240, 228, 0.11);
   --ac-watermark: rgba(217, 138, 60, 0.16);
 
@@ -82,9 +82,9 @@
   --ac-warning: #fbbf24;
   --ac-warning-bg: rgba(251, 191, 36, 0.14);
 
-  --ac-shadow-hard: 5px 5px 0px #d98a3c;
-  --ac-shadow-card: 6px 6px 0px rgba(217, 138, 60, 0.42);
-  --ac-shadow-capsule: 4px 4px 0px rgba(217, 138, 60, 0.45);
+  --ac-shadow-hard: 5px 5px 0px #07080a;
+  --ac-shadow-card: 6px 6px 0px #07080a;
+  --ac-shadow-capsule: 3px 3px 0px #07080a;
 
   --color-accent-primary: var(--ac-accent);
   --color-accent-primary-text: var(--ac-accent-contrast);

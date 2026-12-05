@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppToaster } from "@alphacut/ui";
 import { useState, type ReactNode } from "react";
+import { SpotlightGridBackground } from "@/components/layout/SpotlightGridBackground";
 import { ThemeProvider } from "./ThemeProvider";
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -21,7 +22,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
-        {children}
+        <SpotlightGridBackground />
+        <div className="relative z-10 min-h-screen">{children}</div>
         <AppToaster />
       </QueryClientProvider>
     </ThemeProvider>
