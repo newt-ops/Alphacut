@@ -16,11 +16,11 @@ services:
       - key: API_URL
         value: https://api.alpha-cut.com
       - key: MINIAPP_URL
-        value: https://tma.alpha-cut.com
+        value: https://app.alpha-cut.com
       - key: COOKIE_DOMAIN
         value: .alpha-cut.com
       - key: CORS_ALLOWED_ORIGINS
-        value: https://alpha-cut.com,https://www.alpha-cut.com,https://tma.alpha-cut.com
+        value: https://alpha-cut.com,https://www.alpha-cut.com,https://app.alpha-cut.com
       - key: GOOGLE_REDIRECT_URI
         value: https://api.alpha-cut.com/api/auth/google/callback
       - key: TELEGRAM_BOT_USERNAME
